@@ -33,3 +33,12 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Deploy to Render
+
+The root `render.yaml` defines one Node web service that builds the Vite frontend and serves it
+alongside the API. In Render, create a Blueprint from this GitHub repository and provide the
+`MONGO_URI` value when prompted. Render generates `JWT_SECRET` automatically.
+
+Resume uploads are stored on the service filesystem. Use persistent or external file storage if
+uploaded files need to survive service restarts or redeployments.
