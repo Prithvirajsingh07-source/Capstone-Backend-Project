@@ -42,3 +42,10 @@ alongside the API. In Render, create a Blueprint from this GitHub repository and
 
 Resume uploads are stored on the service filesystem. Use persistent or external file storage if
 uploaded files need to survive service restarts or redeployments.
+
+## Deploy the frontend to Vercel
+
+Import the GitHub repository into Vercel and set the project root directory to `frontend`.
+Vercel will build the Vite app and serve the `dist` output. `frontend/vercel.json` forwards API
+and upload requests to the existing Render service and serves the React app for client-side routes.
+The Render service must have a valid `MONGO_URI` configured for API features to work.
